@@ -32,7 +32,7 @@ namespace Hangfire.Community.Dashboard.JobsInsights.Apis
 
                     foreach (var jt in jobTypes)
                     {
-                        var summaryEntries = connection.GetAllEntriesFromHash($"hx:summary:{jt}");
+                        var summaryEntries = connection.GetAllEntriesFromHash(InsightsKeys.Summary(jt));
                         if (summaryEntries == null || summaryEntries.Count == 0) continue;
 
                         // Convertir a lista, ordenar por clave descendente (ticks más grande primero)

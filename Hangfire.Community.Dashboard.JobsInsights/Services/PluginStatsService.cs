@@ -23,7 +23,7 @@ namespace Hangfire.Community.Dashboard.JobsInsights.Services
             int totalJobs = 0;
             foreach (var jt in jobTypes)
             {
-                var resultsHash = _connection.GetAllEntriesFromHash($"hx:results:{jt}");
+                var resultsHash = _connection.GetAllEntriesFromHash(InsightsKeys.Results(jt));
                 if (resultsHash != null)
                     totalJobs += resultsHash.Count;
             }
@@ -50,7 +50,7 @@ namespace Hangfire.Community.Dashboard.JobsInsights.Services
                 for (var day = cutoffDate.AddDays(-1); day <= cutoffDate; day = day.AddDays(1))
                 {
                     var dayKey = day.ToString("yyyyMMdd");
-                    var hashKey = $"hx:results:{jt}:{dayKey}";
+                    var hashKey = InsightsKeys.Results(jt, dayKey);
                     var entries = _connection.GetAllEntriesFromHash(hashKey);
                     if (entries == null || entries.Count == 0) continue;
 

@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="Hangfire.APMJobs/Hangfire.APMJobs.csproj" />
   <Project Path="Hangfire.Community.Dashboard.JobsInsights/Hangfire.Community.Dashboard.JobsInsights.csproj" />
+  <Project Path="tests/Hangfire.Community.Dashboard.JobsInsights.Tests/JobsInsights.Tests.csproj" />
 </Solution>

@@ -36,7 +36,7 @@ namespace Hangfire.Community.Dashboard.JobsInsights.Apis
                     for (int i = 0; i < 30; i++)
                     {
                         var day = DateTime.UtcNow.Date.AddDays(-i).ToString("yyyyMMdd");
-                        var dayKey = $"hx:results:{jobType}:{day}";
+                        var dayKey = InsightsKeys.Results(jobType, day);
                         var dayEntries = connection.GetAllEntriesFromHash(dayKey);
                         if (dayEntries != null)
                         {

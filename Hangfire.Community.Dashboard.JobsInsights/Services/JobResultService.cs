@@ -39,7 +39,7 @@ namespace Hangfire.Community.Dashboard.JobsInsights.Services
 
             // Guardar en hash diario
             var dayKey = now.ToString("yyyyMMdd");
-            transaction.SetRangeInHash($"hx:results:{jobType}:{dayKey}", new[] { new KeyValuePair<string, string>(jobId, json) });
+            transaction.SetRangeInHash(InsightsKeys.Results(jobType, dayKey), new[] { new KeyValuePair<string, string>(jobId, json) });
 
             // Actualizar resumen (ahora pasamos la duración)
             UpdateSummary(transaction, jobType, jobId, stateName, now, result.Duration);
@@ -63,14 +63,14 @@ namespace Hangfire.Community.Dashboard.JobsInsights.Services
             var fieldKey = $"{timestamp.Ticks:D19}-{jobId}";
 
             // Guardar en el hash del resumen
-            transaction.SetRangeInHash($"hx:summary:{jobType}",
+            transaction.SetRangeInHash(InsightsKeys.Summary(jobType),
                 new[] { new KeyValuePair<string, string>(fieldKey, entryJson) });
 
             // Limpiar los campos antiguos hasta dejar solo los últimos 15
             // Leer el hash actual para saber cuántos hay (necesitamos una conexión de solo lectura)
             using (var conn = JobStorage.Current.GetConnection())
             {
-                var allEntries = conn.GetAllEntriesFromHash($"hx:summary:{jobType}");
+                var allEntries = conn.GetAllEntriesFromHash(InsightsKeys.Summary(jobType));
                 if (allEntries != null && allEntries.Count > 15)
                 {
                     // Obtener todas las claves, ordenarlas descendente (más recientes primero)
@@ -95,11 +95,11 @@ namespace Hangfire.Community.Dashboard.JobsInsights.Services
                         using (var tx = conn.CreateWriteTransaction())
                         {
                             // Borrar el hash entero
-                            tx.RemoveHash($"hx:summary:{jobType}");
+                            tx.RemoveHash(InsightsKeys.Summary(jobType));
                             // Volver a escribir solo las entradas que se conservan
                             if (entriesToKeep.Any())
                             {
-                                tx.SetRangeInHash($"hx:summary:{jobType}",
+                                tx.SetRangeInHash(InsightsKeys.Summary(jobType),
                                     entriesToKeep.Select(kv => new KeyValuePair<string, string>(kv.Key, kv.Value)));
                             }
                             tx.Commit();
