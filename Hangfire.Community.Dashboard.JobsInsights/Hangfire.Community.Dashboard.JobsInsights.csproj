@@ -70,6 +70,10 @@
 	</ItemGroup>
 
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="JobsInsights.Tests" />
+	</ItemGroup>
+
 	<!-- Dependencias -->
 	<ItemGroup>
 		<PackageReference Include="HangFire.Core" Version="1.7.28" />
